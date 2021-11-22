@@ -9,13 +9,15 @@ const garXmlZip = new GarXmlZip ('~/gar_xml.zip')
 const date = await garXmlZip.getDate () // 'YYYY-MM-DD'
 
 // Извлечение общей таблицы-справочника
-const houseTypes = await garXmlZip.getDataDictionary ('HOUSE_TYPES', {
+const houseTypes = await garXmlZip.getDataDictionary ({
+    name: 'HOUSE_TYPES',
   filter: r => r.get ('ISACTIVE') === 'true',
      map: r => r.get ('SHORTNAME'),
 }) // Map {"2" => "д.", ...}
 
 // Извлечение таблицы данных региона
-const houses = await garXmlZip.createReadStream ('HOUSES', {
+const houses = await garXmlZip.createReadStream ({
+    name: 'HOUSES',
   region: 77,
   filter: r => r.get ('ISACTUAL') === '1',
      map: r => {r.set ('ADDRESS', ...) ...; return r},
