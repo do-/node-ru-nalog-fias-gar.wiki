@@ -3,6 +3,8 @@ const ox = new GarXmlObjectTransformer ({
   filter: r => r.get ('ISACTUAL') === '1',
      map: r => {r.set ('ADDRESS', ...) ...; return r},
 })
+
+inputStream.pipe (new XMLLexer ()).pipe (ox)
 ```
 
 Опции:
