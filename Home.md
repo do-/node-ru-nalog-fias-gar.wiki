@@ -31,6 +31,7 @@ const houses = await garXmlZip.createReadStream ({
   region: 77,
   filter: r => r.get ('ISACTUAL') === '1',
      map: r => {r.set ('ADDRESS', ...) ...; return r},
+    join: ['OBJECTGUID', 'HOUSENUM', 'ADDNUM1'],
 })
 
   // ...и дальше
@@ -95,3 +96,21 @@ const houseTypes = await garXmlZip.getDataDictionary ({
 * ключи - значения атрибутов `ID` элементов, найденных в файле;
 * значения - результаты применения функции, заданной как опция `map`, к Map-наборам атрибутов
   * если `map` не задана - сами записи в виде Map (в том числе содержащие ключи `ID`, по которым они индексированы).
+
+# `createReadStream`
+
+```js
+const houses = await garXmlZip.createReadStream ({
+    name: 'HOUSES',
+  region: 77,
+  filter: r => r.get ('ISACTUAL') === '1',
+     map: r => {r.set ('ADDRESS', ...) ...; return r},
+    join: ['OBJECTGUID', 'HOUSENUM', 'ADDNUM1'],
+})
+```
+Асинхронный метод, извлекающий содержимое одного из файлов в региональной директории в виде потока объектов.
+
+Опции:
+|Имя|Тип|Обязательность|По умолчанию|Описание|
+|-|-|-|-|-|
+|name|string|Да||Часть имени файла от `AS_` до `_YYYYMMDD`|
