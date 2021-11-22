@@ -66,5 +66,5 @@ const houseTypes = await garXmlZip.getDataDictionary ('HOUSE_TYPES', {
   filter: r => r.get ('ISACTIVE') === 'true',
      map: r => r.get ('SHORTNAME'),
 }) // Map {"2" => "д.", ...}
-
+```
 Асинхронный метод, извлекающий все записи одного из файлов в корне архива. Такие файлы содержат справочники данных: типы документов и т. п.
