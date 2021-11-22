@@ -31,3 +31,14 @@ for await (const house of houses) {
 
 houses.pipe (new Transformer (...)).pipe (destination)
 ```
+# API
+## Конструктор
+```js
+const garXmlZip = new GarXmlZip ('~/gar_xml.zip')
+```
+Параметры: 
+|Имя|Тип|Описание|
+|-|-|-|
+|path|straing|Путь к файлу `gar_xml.zip`||
+
+Сам по себе конструктор не производит никаких действий с файлом, в том числе не проверяет его доступность. Однако при вызове всех методов файл должен быть доступен на чтение по указанному пути.
