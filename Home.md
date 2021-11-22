@@ -31,7 +31,7 @@ const houses = await garXmlZip.createReadStream ({
   region: 77,
   filter: r => r.get ('ISACTUAL') === '1',
      map: r => {r.set ('ADDRESS', ...) ...; return r},
-    join: ['OBJECTGUID', 'HOUSENUM', 'ADDNUM1'],
+    join: ['OBJECTGUID', 'ADDRESS'],
 })
 
   // ...и дальше
@@ -105,7 +105,7 @@ const houses = await garXmlZip.createReadStream ({
   region: 77,
   filter: r => r.get ('ISACTUAL') === '1',
      map: r => {r.set ('ADDRESS', ...) ...; return r},
-    join: ['OBJECTGUID', 'HOUSENUM', 'ADDNUM1'],
+    join: ['OBJECTGUID', 'ADDRESS'],
 })
 ```
 Асинхронный метод, извлекающий содержимое одного из файлов в региональной директории в виде потока объектов.
