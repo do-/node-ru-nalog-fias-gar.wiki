@@ -1,25 +1,28 @@
 # Как использовать
 
 ```js
+// Инициализация
 const {GarXmlZip} = require ('ru-nalog-fias-gar')
-
 const garXmlZip = new GarXmlZip ('~/gar_xml.zip')
 
+// Выяснение даты архива
 const date = await garXmlZip.getDate () // 'YYYY-MM-DD'
 
+// Извлечение общей таблицы-справочника
 const houseTypes = await garXmlZip.getDataDictionary ('HOUSE_TYPES') //  Map {"1" => Map {"NAME" => "Владение", ...}, ...}
 
+// Извлечение таблицы данных региона
 const houses = await garXmlZip.createReadStream ('HOUSES', {
   region: 77,
 })
 
-// и дальше
+  // ...и дальше
 
 for await (const house of houses) if (house.get ('ISACTUAL') === '1') {
   // обработать `house`
 }
 
-// либо
+  // ...либо
 
 houses.pipe (new Transformer (...)).pipe (destination)
 ```
