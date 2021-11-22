@@ -64,7 +64,8 @@ const date = await garXmlZip.getDate ()
 # `getDataDictionary`
 
 ```js
-const houseTypes = await garXmlZip.getDataDictionary ('HOUSE_TYPES', {
+const houseTypes = await garXmlZip.getDataDictionary ({
+    name: 'HOUSE_TYPES',
   filter: r => r.get ('ISACTIVE') === 'true',
      map: r => r.get ('SHORTNAME'),
 }) // Map {"2" => "д.", ...}
