@@ -14,7 +14,6 @@
 ```shell
 npm i ru-nalog-fias-gar
 ```
-
 # Как использовать
 
 ```js
@@ -81,7 +80,7 @@ const date = await garXmlZip.getDate ()
 
 Значение, возвращаемое методом, формируется из подстроки длины 8, находящейся на расстоянии 41 символ от конца имени первого попавшегося в архиве файла.
 
-# `getDataDictionary`
+## `getDataDictionary`
 
 ```js
 const houseTypes = await garXmlZip.getDataDictionary ({
@@ -104,7 +103,7 @@ const houseTypes = await garXmlZip.getDataDictionary ({
 * значения - результаты применения функции, заданной как опция `map`, к Map-наборам атрибутов
   * если `map` не задана - сами записи в виде Map (в том числе содержащие ключи `ID`, по которым они индексированы).
 
-# `createReadStream`
+## `createReadStream`
 
 ```js
 const houses = await garXmlZip.createReadStream ({
@@ -127,3 +126,11 @@ const houses = await garXmlZip.createReadStream ({
 |filter|Map => Boolean|Нет|r => true|Если эта функция определена, она вызывается для каждой записи и в результат попадают только те из них, для которых функция вернёт значение, [приводимое](https://262.ecma-international.org/12.0/#sec-toboolean) к `true`|
 |map|Map => any|Нет|r => r|Если эта функция определена, то каждая исходная запись заменяется на результат её вызова|
 |join|Array|Нет||Если этот массив определён, то каждая запись (после `map`) заменяется на строку, составленную из значений перечисленных в `join` полей, через `\t`, оканчивающуюся на `\n`|
+
+# Вспомогательные классы
+
+Следующие [преобразователи потоков](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) используются для реализации `createReadStream`:
+
+|Имя|Описание|
+|-|-|
+|[GarXmlObjectTransformer](GarXmlObjectTransformer)|Формирует объектный поток записей из входящих фрагментов XML|
