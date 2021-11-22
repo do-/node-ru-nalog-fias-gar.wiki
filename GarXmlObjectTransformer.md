@@ -1,3 +1,12 @@
+Этот вспомогательный объект используется в реализации [`GarXmlZip.createReadStream`](https://github.com/do-/node-ru-nalog-fias-gar/wiki#createreadstream).
+
+Он представляет из себя [преобразователь](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), у которого:
+* на входе поток строк, соответствующих отдельным тегам XML;
+  * эти строки формирует [XMLLexer](https://github.com/do-/node-xml-toolkit/wiki/XMLLexer);
+* на выходе - объекты типа [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map), соответствующие наборам атрибутов самозакрытых элементов;
+  * удовлетворяющие условию `filter`;
+  * преобразованные функцией, переданной в виде опции `map`.
+
 ```js
 const ox = new GarXmlObjectTransformer ({
   filter: r => r.get ('ISACTUAL') === '1',
