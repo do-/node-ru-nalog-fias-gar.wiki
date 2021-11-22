@@ -18,7 +18,7 @@ const houseTypes = await garXmlZip.getDataDictionary ('HOUSE_TYPES', {
 const houses = await garXmlZip.createReadStream ('HOUSES', {
   region: 77,
   filter: r => r.get ('ISACTUAL') === '1',
-     map: r => r.get ('SHORTNAME'),
+     map: r => {...; return r},
 })
 
   // ...и дальше
