@@ -134,3 +134,4 @@ const houses = await garXmlZip.createReadStream ({
 |Имя|Описание|
 |-|-|
 |[GarXmlObjectTransformer](GarXmlObjectTransformer)|Формирует объектный поток записей из входящих фрагментов XML|
+|[GarXmlTabTextTransformer](GarXmlTabTextTransformer)|Преобразует записи в текст с разделителями|
