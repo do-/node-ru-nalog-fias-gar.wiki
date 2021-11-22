@@ -6,6 +6,8 @@
 
 Извлечение таблиц, содержащих миллионы записей (дома, улицы и т. п.) реализовано в виде [потока](https://nodejs.org/docs/latest/api/stream.html#readable-streams) [объектов](https://nodejs.org/docs/latest/api/stream.html#object-mode).
 
+Отдельные записи, извлечённые из XML, представляются в виде объектов типа [Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map).
+
 # Как использовать
 
 ```js
