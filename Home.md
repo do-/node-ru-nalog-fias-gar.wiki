@@ -112,6 +112,10 @@ const houses = await garXmlZip.createReadStream ({
   filter: r => r.get ('ISACTUAL') === '1',
      map: r => {r.set ('ADDRESS', ...) ...; return r},
     join: ['OBJECTGUID', 'ADDRESS'],
+progress: [  
+             p => console.log (p.percentage + '%'),
+             {time: 2000},
+          ],
 })
 ```
 Асинхронный метод, извлекающий содержимое одного из файлов в региональной директории в виде потока.
@@ -126,6 +130,7 @@ const houses = await garXmlZip.createReadStream ({
 |filter|Map => Boolean|Нет|r => true|Если эта функция определена, она вызывается для каждой записи и в результат попадают только те из них, для которых функция вернёт значение, [приводимое](https://262.ecma-international.org/12.0/#sec-toboolean) к `true`|
 |map|Map => any|Нет|r => r|Если эта функция определена, то каждая исходная запись заменяется на результат её вызова|
 |join|Array|Нет||Если этот массив определён, то каждая запись (после `map`) заменяется на строку, составленную из значений перечисленных в `join` полей, через `\t`, оканчивающуюся на `\n`|
+|progress|Array[2]|Нет||Если этот массив определён, то для входящего потока создаётся счётчик прочитанных байт из модуля [`progress-stream`](https://www.npmjs.com/package/progress-stream), при этом первый элемент массива - функция, устанавливаемая `on ('progress')`, а второй - набор [опций](https://www.npmjs.com/package/progress-stream#options) объекта-счётчика|
 
 # Вспомогательные классы
 
